@@ -1,42 +1,22 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Models;
 
-use App\Models\ComproRolePermission;
-use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Model;
 
-class ComproRolePermissionController extends Controller
+class ComproRolePermission extends Model
 {
-    public function index()
+    protected $table = 'compro_role_permission';
+    protected $primaryKey = 'id_role_permission';
+    public $timestamps = false;
+
+    public function role()
     {
-        return ComproRolePermission::with(['role', 'modul'])->get();
+        return $this->belongsTo(ComproRole::class, 'id_role', 'id_role');
     }
 
-    public function store(Request $request)
+    public function module()
     {
-        $request->validate([
-            'id_role' => 'required|exists:compro_role,id_role',
-            'id_modul' => 'required|exists:compro_modul,id_modul',
-        ]);
-
-        return ComproRolePermission::create($request->all());
-    }
-
-    public function show($id)
-    {
-        return ComproRolePermission::with(['role', 'modul'])->findOrFail($id);
-    }
-
-    public function update(Request $request, $id)
-    {
-        $permission = ComproRolePermission::findOrFail($id);
-        $permission->update($request->all());
-
-        return $permission;
-    }
-
-    public function destroy($id)
-    {
-        return ComproRolePermission::destroy($id);
+        return $this->belongsTo(ComproModul::class, 'id_modul', 'id_modul');
     }
 }

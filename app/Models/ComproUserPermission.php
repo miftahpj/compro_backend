@@ -10,7 +10,7 @@ class ComproUserPermission extends Model
     use HasFactory;
 
     protected $table = 'compro_user_permission';
-    protected $primaryKey = 'id_user_permission';
+    protected $primaryKey = 'id';
     public $timestamps = true;
 
     protected $fillable = [

@@ -4,31 +4,28 @@ namespace App\Http\Controllers;
 
 use App\Models\ComproUser;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 
 class ComproUserController extends Controller
 {
     public function index()
     {
-        return ComproUser::all();
+        $users = ComproUser::all();
+        return view('admin.users.index', compact('users'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
             'nama_user' => 'required|string|max:255',
-            'password' => 'required|string|min:6',
+            'password' => 'required|string',
         ]);
 
-        return ComproUser::create([
+        ComproUser::create([
             'nama_user' => $request->nama_user,
-            'password' => Hash::make($request->password),
+            'password' => $request->password, // tanpa hash
         ]);
-    }
 
-    public function show($id)
-    {
-        return ComproUser::findOrFail($id);
+        return redirect()->back()->with('success', 'User berhasil ditambahkan!');
     }
 
     public function update(Request $request, $id)
@@ -37,14 +34,15 @@ class ComproUserController extends Controller
 
         $user->update([
             'nama_user' => $request->nama_user ?? $user->nama_user,
-            'password' => $request->password ? Hash::make($request->password) : $user->password,
+            'password' => $request->password ?? $user->password, // tanpa hash
         ]);
 
-        return $user;
+        return redirect()->back()->with('success', 'User berhasil diperbarui!');
     }
 
     public function destroy($id)
     {
-        return ComproUser::destroy($id);
+        ComproUser::destroy($id);
+        return redirect()->back()->with('success', 'User berhasil dihapus!');
     }
 }

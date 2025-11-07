@@ -14,7 +14,6 @@ use App\Http\Controllers\{
 Route::apiResource('compro-user', ComproUserController::class);
 Route::apiResource('compro-role', ComproRoleController::class);
 Route::apiResource('compro-moduls', ComproModulController::class);
-Route::apiResource('compro-role-permissions', ComproRolePermissionController::class);
 Route::apiResource('compro-user-permissions', ComproUserPermissionController::class);
 
 /*
